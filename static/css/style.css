@@ -1,0 +1,92 @@
+/* Custom styles for Nuclear Physics Family Tree */
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Tree visualization styles */
+#tree-svg {
+    cursor: grab;
+}
+#tree-svg:active {
+    cursor: grabbing;
+}
+
+.tree-node circle {
+    stroke-width: 2px;
+    cursor: pointer;
+    transition: r 0.2s, fill 0.2s;
+}
+.tree-node circle:hover {
+    r: 10;
+    filter: brightness(1.1);
+}
+
+.tree-node text {
+    font-size: 12px;
+    pointer-events: none;
+    fill: #374151;
+}
+
+.tree-link {
+    fill: none;
+    stroke-width: 1.5px;
+    stroke-opacity: 0.5;
+}
+
+.tree-link--phd_advisor {
+    stroke: #1e2589;
+}
+.tree-link--postdoc_mentor {
+    stroke: #22c55e;
+}
+.tree-link--master_advisor {
+    stroke: #f59e0b;
+}
+
+/* Focus highlight */
+.tree-node--focus circle {
+    stroke: #f59e0b;
+    stroke-width: 3px;
+    filter: drop-shadow(0 0 4px rgba(245, 158, 11, 0.5));
+}
+
+/* Autocomplete dropdown */
+.autocomplete-item {
+    padding: 8px 12px;
+    cursor: pointer;
+    border-bottom: 1px solid #f3f4f6;
+    transition: background-color 0.15s;
+}
+.autocomplete-item:last-child {
+    border-bottom: none;
+}
+.autocomplete-item:hover {
+    background-color: #f0f4ff;
+}
+.autocomplete-item .name {
+    font-weight: 600;
+    color: #1f2937;
+    font-size: 14px;
+}
+.autocomplete-item .institution {
+    color: #6b7280;
+    font-size: 12px;
+}
+
+/* Loading spinner */
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+.animate-spin {
+    animation: spin 1s linear infinite;
+}
+
+/* Prose-like content */
+.prose a {
+    color: #2439ea;
+}
+.prose a:hover {
+    text-decoration: underline;
+}

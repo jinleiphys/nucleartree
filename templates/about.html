@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}About - Nuclear Physics Family Tree{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto px-4 py-12">
+    <h1 class="text-4xl font-bold text-gray-800 mb-8">About NuclearTree</h1>
+
+    <div class="prose prose-lg max-w-none space-y-6 text-gray-600">
+        <p>
+            <strong class="text-gray-800">NuclearTree</strong> is an interactive academic genealogy platform dedicated to the nuclear physics community.
+            Inspired by <a href="https://academictree.org/physics/" class="text-navy-600 hover:underline" target="_blank">Academic Tree</a>,
+            this project maps the advisor-student relationships that form the intellectual lineage of nuclear physics research.
+        </p>
+
+        <h2 class="text-2xl font-bold text-gray-800 mt-8">What You Can Find Here</h2>
+        <ul class="list-disc list-inside space-y-2">
+            <li><strong>Researcher Profiles</strong> &mdash; Including thesis titles, advisors, students, institutions, and research areas</li>
+            <li><strong>Academic Genealogy Trees</strong> &mdash; Interactive visualizations showing advisor-student lineages</li>
+            <li><strong>Academic Siblings (同门)</strong> &mdash; Fellow students who shared the same advisor</li>
+            <li><strong>Cohort Info (同级)</strong> &mdash; Researchers who graduated from the same institution in the same year</li>
+            <li><strong>Acknowledgments (致谢)</strong> &mdash; Who thanked whom in their thesis acknowledgments</li>
+            <li><strong>Distance Calculator</strong> &mdash; Find the academic distance between any two researchers</li>
+        </ul>
+
+        <h2 class="text-2xl font-bold text-gray-800 mt-8">Data Sources</h2>
+        <p>Our data is primarily sourced from:</p>
+        <ul class="list-disc list-inside space-y-2">
+            <li><a href="https://inspirehep.net" class="text-navy-600 hover:underline" target="_blank">INSPIRE-HEP</a> &mdash; Author profiles, advisor relationships, and publication records</li>
+            <li><a href="https://arxiv.org" class="text-navy-600 hover:underline" target="_blank">arXiv</a> &mdash; Nuclear theory (nucl-th) and nuclear experiment (nucl-ex) preprints</li>
+            <li><a href="https://scholar.google.com" class="text-navy-600 hover:underline" target="_blank">Google Scholar</a> &mdash; Supplementary citation and profile information</li>
+        </ul>
+
+        <h2 class="text-2xl font-bold text-gray-800 mt-8">Contributing</h2>
+        <p>
+            This project relies on community contributions to grow and improve. If you notice missing or incorrect information,
+            or would like to add your own academic lineage, please reach out or submit corrections through the admin interface.
+        </p>
+
+        <h2 class="text-2xl font-bold text-gray-800 mt-8">Focus Areas</h2>
+        <p>We focus on researchers in nuclear physics, including but not limited to:</p>
+        <ul class="list-disc list-inside space-y-1">
+            <li>Relativistic heavy-ion collisions &amp; quark-gluon plasma</li>
+            <li>Nuclear structure &amp; reactions</li>
+            <li>QCD at finite temperature &amp; density</li>
+            <li>Nuclear astrophysics</li>
+            <li>Lattice QCD applied to nuclear physics</li>
+            <li>Transport theory &amp; hydrodynamics</li>
+        </ul>
+    </div>
+</div>
+{% endblock %}

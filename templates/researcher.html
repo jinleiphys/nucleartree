@@ -1,0 +1,253 @@
+{% extends "base.html" %}
+{% block title %}{{ researcher.name }} - Nuclear Physics Family Tree{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+        <!-- Left Sidebar: Basic Info -->
+        <div class="lg:col-span-1">
+            <div class="bg-white rounded-xl shadow-md p-6 sticky top-4">
+                <!-- Photo / Avatar -->
+                <div class="text-center mb-4">
+                    {% if researcher.photo_url %}
+                    <img src="{{ researcher.photo_url }}" alt="{{ researcher.name }}" class="w-32 h-32 rounded-full mx-auto object-cover shadow-md">
+                    {% else %}
+                    <div class="w-32 h-32 bg-navy-100 rounded-full mx-auto flex items-center justify-center text-navy-700 text-4xl font-bold shadow-md">
+                        {{ researcher.name[0] }}
+                    </div>
+                    {% endif %}
+                </div>
+
+                <h1 class="text-xl font-bold text-gray-800 text-center">{{ researcher.name }}</h1>
+                {% if researcher.name_zh %}
+                <p class="text-center text-gray-500">{{ researcher.name_zh }}</p>
+                {% endif %}
+
+                <div class="mt-4 space-y-2 text-sm">
+                    {% if researcher.current_position %}
+                    <div class="flex items-start">
+                        <span class="text-gray-400 w-20 flex-shrink-0">Position</span>
+                        <span class="text-gray-700">{{ researcher.current_position }}</span>
+                    </div>
+                    {% endif %}
+                    {% if researcher.current_institution %}
+                    <div class="flex items-start">
+                        <span class="text-gray-400 w-20 flex-shrink-0">Institution</span>
+                        <span class="text-gray-700">{{ researcher.current_institution }}</span>
+                    </div>
+                    {% endif %}
+                    {% if researcher.hometown %}
+                    <div class="flex items-start">
+                        <span class="text-gray-400 w-20 flex-shrink-0">Hometown</span>
+                        <span class="text-gray-700">{{ researcher.hometown }}</span>
+                    </div>
+                    {% endif %}
+                    {% if researcher.orcid %}
+                    <div class="flex items-start">
+                        <span class="text-gray-400 w-20 flex-shrink-0">ORCID</span>
+                        <a href="https://orcid.org/{{ researcher.orcid }}" class="text-navy-600 hover:underline" target="_blank">{{ researcher.orcid }}</a>
+                    </div>
+                    {% endif %}
+                    {% if researcher.inspire_id %}
+                    <div class="flex items-start">
+                        <span class="text-gray-400 w-20 flex-shrink-0">INSPIRE</span>
+                        <a href="https://inspirehep.net/authors/{{ researcher.inspire_id.replace('INSPIRE-', '') }}" class="text-navy-600 hover:underline" target="_blank">Profile</a>
+                    </div>
+                    {% endif %}
+                </div>
+
+                {% if research_areas %}
+                <div class="mt-4">
+                    <h3 class="text-xs font-semibold text-gray-400 uppercase mb-2">Research Areas</h3>
+                    <div class="flex flex-wrap gap-1">
+                        {% for area in research_areas %}
+                        <span class="bg-navy-50 text-navy-700 text-xs px-2 py-1 rounded-full">{{ area }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Quick Stats -->
+                <div class="mt-6 grid grid-cols-2 gap-2 text-center text-sm">
+                    <div class="bg-gray-50 rounded-lg p-2">
+                        <div class="font-bold text-navy-700">{{ students|length }}</div>
+                        <div class="text-gray-500">Students</div>
+                    </div>
+                    <div class="bg-gray-50 rounded-lg p-2">
+                        <div class="font-bold text-navy-700">{{ siblings|length }}</div>
+                        <div class="text-gray-500">Siblings</div>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <a href="{{ url_for('tree.tree_page', root=researcher.id) }}"
+                       class="block text-center bg-navy-600 hover:bg-navy-500 text-white px-4 py-2 rounded-lg transition-colors text-sm">
+                        View Family Tree
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="lg:col-span-3 space-y-6">
+            {% if researcher.bio %}
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <h2 class="text-lg font-bold text-gray-800 mb-2">About</h2>
+                <p class="text-gray-600">{{ researcher.bio }}</p>
+            </div>
+            {% endif %}
+
+            <!-- Thesis Info -->
+            {% if theses %}
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <h2 class="text-lg font-bold text-gray-800 mb-4">Thesis</h2>
+                {% for thesis in theses %}
+                <div class="{% if not loop.first %}mt-4 pt-4 border-t border-gray-100{% endif %}">
+                    <h3 class="font-medium text-gray-800">{{ thesis.title or "Untitled" }}</h3>
+                    <div class="mt-1 text-sm text-gray-500 space-x-4">
+                        {% if thesis.degree %}<span>{{ thesis.degree }}</span>{% endif %}
+                        {% if thesis.institution %}<span>{{ thesis.institution }}</span>{% endif %}
+                        {% if thesis.year %}<span>{{ thesis.year }}</span>{% endif %}
+                    </div>
+                    {% if thesis.acknowledgments %}
+                    <details class="mt-2">
+                        <summary class="text-sm text-navy-600 cursor-pointer hover:underline">Acknowledgments</summary>
+                        <p class="mt-2 text-sm text-gray-600 bg-gray-50 p-3 rounded-lg italic">{{ thesis.acknowledgments }}</p>
+                    </details>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <!-- Advisors -->
+            {% if advisors %}
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <h2 class="text-lg font-bold text-gray-800 mb-4">Advisors</h2>
+                <div class="space-y-3">
+                    {% for adv in advisors %}
+                    <a href="{{ url_for('researcher.profile', researcher_id=adv.researcher.id) }}"
+                       class="flex items-center space-x-3 p-2 rounded-lg hover:bg-gray-50 transition-colors">
+                        <div class="w-10 h-10 bg-navy-100 rounded-full flex items-center justify-center text-navy-700 font-bold flex-shrink-0">
+                            {{ adv.researcher.name[0] }}
+                        </div>
+                        <div>
+                            <span class="font-medium text-gray-800">{{ adv.researcher.name }}</span>
+                            <span class="text-xs bg-navy-50 text-navy-600 px-2 py-0.5 rounded-full ml-2">{{ adv.type.replace('_', ' ') }}</span>
+                            {% if adv.institution %}
+                            <p class="text-sm text-gray-500">{{ adv.institution }}</p>
+                            {% endif %}
+                        </div>
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Students -->
+            {% if students %}
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <h2 class="text-lg font-bold text-gray-800 mb-4">Students</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    {% for stu in students %}
+                    <a href="{{ url_for('researcher.profile', researcher_id=stu.researcher.id) }}"
+                       class="flex items-center space-x-3 p-2 rounded-lg hover:bg-gray-50 transition-colors">
+                        <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center text-green-700 font-bold flex-shrink-0">
+                            {{ stu.researcher.name[0] }}
+                        </div>
+                        <div>
+                            <span class="font-medium text-gray-800">{{ stu.researcher.name }}</span>
+                            <span class="text-xs bg-green-50 text-green-600 px-2 py-0.5 rounded-full ml-2">{{ stu.type.replace('_', ' ') }}</span>
+                            {% if stu.researcher.current_institution %}
+                            <p class="text-sm text-gray-500">{{ stu.researcher.current_institution }}</p>
+                            {% endif %}
+                        </div>
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Academic Siblings -->
+            {% if siblings %}
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <h2 class="text-lg font-bold text-gray-800 mb-4">Academic Siblings (同门)</h2>
+                <div class="flex flex-wrap gap-2">
+                    {% for sib in siblings %}
+                    <a href="{{ url_for('researcher.profile', researcher_id=sib.id) }}"
+                       class="bg-amber-50 text-amber-800 px-3 py-1.5 rounded-lg text-sm hover:bg-amber-100 transition-colors">
+                        {{ sib.name }}
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Cohort -->
+            {% if cohort %}
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <h2 class="text-lg font-bold text-gray-800 mb-4">Cohort (同级)</h2>
+                <div class="flex flex-wrap gap-2">
+                    {% for peer in cohort %}
+                    <a href="{{ url_for('researcher.profile', researcher_id=peer.id) }}"
+                       class="bg-purple-50 text-purple-800 px-3 py-1.5 rounded-lg text-sm hover:bg-purple-100 transition-colors">
+                        {{ peer.name }}
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Acknowledgments -->
+            {% if mentions_given or thanked_by %}
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <h2 class="text-lg font-bold text-gray-800 mb-4">Acknowledgments (致谢)</h2>
+                {% if mentions_given %}
+                <div class="mb-4">
+                    <h3 class="text-sm font-semibold text-gray-500 mb-2">Thanked in thesis:</h3>
+                    {% for m in mentions_given %}
+                    <div class="flex items-start space-x-3 p-2">
+                        <a href="{{ url_for('researcher.profile', researcher_id=m.researcher.id) }}" class="font-medium text-navy-600 hover:underline">{{ m.researcher.name }}</a>
+                        {% if m.context %}<span class="text-sm text-gray-500 italic">&mdash; {{ m.context[:200] }}</span>{% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                {% if thanked_by %}
+                <div>
+                    <h3 class="text-sm font-semibold text-gray-500 mb-2">Thanked by:</h3>
+                    {% for m in thanked_by %}
+                    <div class="flex items-start space-x-3 p-2">
+                        <a href="{{ url_for('researcher.profile', researcher_id=m.researcher.id) }}" class="font-medium text-navy-600 hover:underline">{{ m.researcher.name }}</a>
+                        {% if m.context %}<span class="text-sm text-gray-500 italic">&mdash; {{ m.context[:200] }}</span>{% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+            {% endif %}
+
+            <!-- Publications -->
+            {% if publications %}
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <h2 class="text-lg font-bold text-gray-800 mb-4">Publications</h2>
+                <div class="space-y-3">
+                    {% for pub in publications %}
+                    <div class="p-3 rounded-lg hover:bg-gray-50">
+                        <h3 class="font-medium text-gray-800 text-sm">{{ pub.title }}</h3>
+                        <div class="text-xs text-gray-500 mt-1 space-x-3">
+                            {% if pub.arxiv_id %}
+                            <a href="https://arxiv.org/abs/{{ pub.arxiv_id }}" class="text-navy-600 hover:underline" target="_blank">arXiv:{{ pub.arxiv_id }}</a>
+                            {% endif %}
+                            {% if pub.journal_ref %}<span>{{ pub.journal_ref }}</span>{% endif %}
+                            {% if pub.published_date %}<span>{{ pub.published_date }}</span>{% endif %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

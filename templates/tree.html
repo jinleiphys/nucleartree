@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Family Tree - Nuclear Physics Family Tree{% endblock %}
+
+{% block head %}
+<script src="https://d3js.org/d3.v7.min.js"></script>
+{% endblock %}
+
+{% block content %}
+<div class="flex flex-col h-[calc(100vh-4rem)]">
+    <!-- Toolbar -->
+    <div class="bg-white border-b border-gray-200 px-4 py-2 flex items-center justify-between flex-shrink-0">
+        <div class="flex items-center space-x-4">
+            <h2 class="text-lg font-bold text-gray-800">Academic Genealogy Tree</h2>
+            <div class="flex items-center space-x-2 text-sm">
+                <button onclick="zoomIn()" class="px-3 py-1 bg-gray-100 hover:bg-gray-200 rounded transition-colors" title="Zoom In">+</button>
+                <button onclick="zoomOut()" class="px-3 py-1 bg-gray-100 hover:bg-gray-200 rounded transition-colors" title="Zoom Out">-</button>
+                <button onclick="fitTree()" class="px-3 py-1 bg-gray-100 hover:bg-gray-200 rounded transition-colors" title="Fit to Screen">Fit</button>
+                <button onclick="resetTree()" class="px-3 py-1 bg-gray-100 hover:bg-gray-200 rounded transition-colors" title="Reset View">Reset</button>
+            </div>
+        </div>
+        <div class="flex items-center space-x-4">
+            <!-- Distance Calculator -->
+            <div class="flex items-center space-x-2 text-sm">
+                <input type="number" id="dist-a" placeholder="ID A" class="w-20 px-2 py-1 border border-gray-300 rounded text-sm">
+                <span class="text-gray-400">&harr;</span>
+                <input type="number" id="dist-b" placeholder="ID B" class="w-20 px-2 py-1 border border-gray-300 rounded text-sm">
+                <button onclick="calcDistance()" class="px-3 py-1 bg-navy-600 hover:bg-navy-500 text-white rounded text-sm transition-colors">Distance</button>
+            </div>
+            <span id="distance-result" class="text-sm text-gray-600"></span>
+        </div>
+    </div>
+
+    <!-- Tree SVG container -->
+    <div id="tree-container" class="flex-1 bg-gray-50 overflow-hidden relative">
+        <svg id="tree-svg" class="w-full h-full"></svg>
+        <!-- Loading -->
+        <div id="tree-loading" class="absolute inset-0 flex items-center justify-center bg-gray-50">
+            <div class="text-center">
+                <div class="inline-block w-8 h-8 border-4 border-navy-200 border-t-navy-600 rounded-full animate-spin"></div>
+                <p class="mt-2 text-gray-500">Loading tree data...</p>
+            </div>
+        </div>
+        <!-- Tooltip -->
+        <div id="tree-tooltip" class="absolute hidden bg-white rounded-lg shadow-lg p-4 pointer-events-none z-50 max-w-xs">
+            <div id="tooltip-name" class="font-bold text-gray-800"></div>
+            <div id="tooltip-institution" class="text-sm text-gray-500 mt-1"></div>
+            <div id="tooltip-position" class="text-sm text-gray-500"></div>
+        </div>
+    </div>
+
+    <!-- Legend -->
+    <div class="bg-white border-t border-gray-200 px-4 py-2 flex items-center space-x-6 text-xs text-gray-500 flex-shrink-0">
+        <span>Click a node to expand/collapse</span>
+        <span>Double-click to view profile</span>
+        <span>Scroll to zoom, drag to pan</span>
+        <div class="flex items-center space-x-4 ml-auto">
+            <span class="flex items-center"><span class="w-3 h-3 rounded-full bg-navy-600 mr-1"></span>PhD Advisor</span>
+            <span class="flex items-center"><span class="w-3 h-3 rounded-full bg-green-500 mr-1"></span>Postdoc Mentor</span>
+            <span class="flex items-center"><span class="w-3 h-3 rounded-full bg-amber-500 mr-1"></span>Master Advisor</span>
+        </div>
+    </div>
+</div>
+
+<script>
+const ROOT_ID = {{ root_id if root_id else 'null' }};
+</script>
+<script src="{{ url_for('static', filename='js/tree.js') }}"></script>
+
+{% endblock %}

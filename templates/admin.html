@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}Admin - Nuclear Physics Family Tree{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto px-4 py-8">
+    <h1 class="text-3xl font-bold text-gray-800 mb-8">Admin Dashboard</h1>
+
+    <!-- Stats -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+        <div class="bg-white rounded-xl shadow-md p-6 text-center">
+            <div class="text-3xl font-bold text-navy-700">{{ stats.researchers }}</div>
+            <div class="text-gray-500">Researchers</div>
+        </div>
+        <div class="bg-white rounded-xl shadow-md p-6 text-center">
+            <div class="text-3xl font-bold text-navy-700">{{ stats.relationships }}</div>
+            <div class="text-gray-500">Relationships</div>
+        </div>
+        <div class="bg-white rounded-xl shadow-md p-6 text-center">
+            <div class="text-3xl font-bold text-navy-700">{{ stats.publications }}</div>
+            <div class="text-gray-500">Publications</div>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- INSPIRE-HEP Bulk Import -->
+        <div class="bg-white rounded-xl shadow-md p-6">
+            <h2 class="text-lg font-bold text-gray-800 mb-4">INSPIRE-HEP Bulk Import</h2>
+            <form method="POST" action="{{ url_for('admin.import_inspire') }}">
+                <div class="space-y-3">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Category</label>
+                        <select name="category" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm">
+                            <option value="nucl-th">nucl-th (Nuclear Theory)</option>
+                            <option value="nucl-ex">nucl-ex (Nuclear Experiment)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Max Pages (25 authors/page)</label>
+                        <input type="number" name="max_pages" value="2" min="1" max="20"
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm">
+                    </div>
+                    <button type="submit" class="w-full bg-navy-600 hover:bg-navy-500 text-white px-4 py-2 rounded-lg transition-colors text-sm">
+                        Import from INSPIRE
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- arXiv Import -->
+        <div class="bg-white rounded-xl shadow-md p-6">
+            <h2 class="text-lg font-bold text-gray-800 mb-4">arXiv Paper Import</h2>
+            <form method="POST" action="{{ url_for('admin.import_arxiv') }}">
+                <div class="space-y-3">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Category</label>
+                        <select name="category" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm">
+                            <option value="nucl-th">nucl-th (Nuclear Theory)</option>
+                            <option value="nucl-ex">nucl-ex (Nuclear Experiment)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Max Results</label>
+                        <input type="number" name="max_results" value="50" min="10" max="500"
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm">
+                    </div>
+                    <button type="submit" class="w-full bg-navy-600 hover:bg-navy-500 text-white px-4 py-2 rounded-lg transition-colors text-sm">
+                        Import from arXiv
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Single Author Import -->
+        <div class="bg-white rounded-xl shadow-md p-6 md:col-span-2">
+            <h2 class="text-lg font-bold text-gray-800 mb-4">Import Single Author</h2>
+            <form method="POST" action="{{ url_for('admin.import_single_author') }}">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">INSPIRE Record ID</label>
+                        <input type="text" name="inspire_id" placeholder="e.g. 1004503"
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Or search by name</label>
+                        <input type="text" name="name" placeholder="e.g. Ulrich Heinz"
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm">
+                    </div>
+                </div>
+                <button type="submit" class="mt-4 bg-navy-600 hover:bg-navy-500 text-white px-6 py-2 rounded-lg transition-colors text-sm">
+                    Import Author
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

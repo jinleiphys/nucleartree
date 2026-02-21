@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{% block title %}Nuclear Physics Family Tree{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="bg-gradient-to-br from-navy-900 via-navy-800 to-navy-950 text-white py-20">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+        <h1 class="text-5xl font-bold mb-4">Nuclear Physics Family Tree</h1>
+        <p class="text-xl text-navy-200 mb-8">Explore the academic genealogy of nuclear physics researchers worldwide</p>
+        <div class="max-w-xl mx-auto relative">
+            <input type="text" id="hero-search" placeholder="Search by name, institution, or research area..."
+                   class="w-full px-6 py-4 rounded-xl text-gray-800 text-lg shadow-lg focus:outline-none focus:ring-4 focus:ring-navy-400"
+                   autocomplete="off">
+            <div id="hero-search-results" class="absolute top-full mt-2 w-full bg-white rounded-xl shadow-lg z-50 hidden"></div>
+            <button onclick="doHeroSearch()" class="absolute right-2 top-2 bg-navy-600 hover:bg-navy-500 text-white px-6 py-2 rounded-lg transition-colors">
+                Search
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- Statistics -->
+<section class="py-12 -mt-8">
+    <div class="max-w-5xl mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white rounded-xl shadow-md p-6 text-center transform hover:scale-105 transition-transform">
+                <div class="text-4xl font-bold text-navy-700">{{ total_researchers }}</div>
+                <div class="text-gray-500 mt-1">Researchers</div>
+            </div>
+            <div class="bg-white rounded-xl shadow-md p-6 text-center transform hover:scale-105 transition-transform">
+                <div class="text-4xl font-bold text-navy-700">{{ total_relationships }}</div>
+                <div class="text-gray-500 mt-1">Advisor-Student Links</div>
+            </div>
+            <div class="bg-white rounded-xl shadow-md p-6 text-center transform hover:scale-105 transition-transform">
+                <div class="text-4xl font-bold text-navy-700">{{ total_institutions }}</div>
+                <div class="text-gray-500 mt-1">Institutions</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Trees -->
+{% if featured %}
+<section class="py-12">
+    <div class="max-w-6xl mx-auto px-4">
+        <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">Featured Researchers</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for r in featured %}
+            <a href="{{ url_for('researcher.profile', researcher_id=r.id) }}"
+               class="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition-shadow group">
+                <div class="flex items-center space-x-4">
+                    <div class="w-14 h-14 bg-navy-100 rounded-full flex items-center justify-center text-navy-700 text-xl font-bold flex-shrink-0">
+                        {{ r.name[0] }}
+                    </div>
+                    <div class="min-w-0">
+                        <h3 class="font-semibold text-gray-800 group-hover:text-navy-600 transition-colors truncate">{{ r.name }}</h3>
+                        {% if r.name_zh %}<p class="text-sm text-gray-500">{{ r.name_zh }}</p>{% endif %}
+                        {% if r.current_institution %}
+                        <p class="text-sm text-gray-500 truncate">{{ r.current_institution }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="mt-4 flex items-center text-sm text-navy-600">
+                    <svg class="w-4 h-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                    View genealogy tree
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Recent Additions -->
+{% if recent %}
+<section class="py-12 bg-white">
+    <div class="max-w-4xl mx-auto px-4">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6">Recent Additions</h2>
+        <div class="space-y-3">
+            {% for r in recent %}
+            <a href="{{ url_for('researcher.profile', researcher_id=r.id) }}"
+               class="flex items-center space-x-4 p-3 rounded-lg hover:bg-gray-50 transition-colors">
+                <div class="w-10 h-10 bg-navy-100 rounded-full flex items-center justify-center text-navy-700 font-bold flex-shrink-0">
+                    {{ r.name[0] }}
+                </div>
+                <div class="min-w-0">
+                    <span class="font-medium text-gray-800">{{ r.name }}</span>
+                    {% if r.current_institution %}
+                    <span class="text-gray-400 mx-2">&middot;</span>
+                    <span class="text-gray-500 text-sm">{{ r.current_institution }}</span>
+                    {% endif %}
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Quick Links -->
+<section class="py-12">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6">Explore</h2>
+        <div class="flex flex-wrap justify-center gap-4">
+            <a href="{{ url_for('tree.tree_page') }}" class="bg-navy-600 hover:bg-navy-500 text-white px-6 py-3 rounded-lg transition-colors shadow-md">
+                Interactive Tree View
+            </a>
+            <a href="{{ url_for('search.search_page') }}" class="bg-white hover:bg-gray-50 text-navy-700 px-6 py-3 rounded-lg transition-colors shadow-md border border-gray-200">
+                Browse All Researchers
+            </a>
+            <a href="{{ url_for('main.random_researcher') }}" class="bg-white hover:bg-gray-50 text-navy-700 px-6 py-3 rounded-lg transition-colors shadow-md border border-gray-200">
+                Random Researcher
+            </a>
+        </div>
+    </div>
+</section>
+
+<script>
+function doHeroSearch() {
+    const q = document.getElementById('hero-search').value.trim();
+    if (q) window.location.href = `/search/?q=${encodeURIComponent(q)}`;
+}
+document.getElementById('hero-search').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') doHeroSearch();
+});
+</script>
+{% endblock %}
